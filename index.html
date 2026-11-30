@@ -15,22 +15,32 @@
                         sans: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif'],
                     },
                     colors: {
-                        surface: '#F8FAFC',
-                        card: '#FFFFFF',
+                        surface: '#FFFDFB',
                         primary: {
-                            50: '#EEF2FF',
-                            100: '#E0E7FF',
-                            500: '#6366F1',
-                            600: '#4F46E5',
-                            700: '#4338CA',
+                            50: '#F5F3FF',
+                            100: '#EDE9FE',
+                            200: '#DDD6FE',
+                            500: '#8B5CF6',
+                            600: '#7C3AED',
+                            700: '#6D28D9',
+                        },
+                        blush: {
+                            50: '#FFF1F2',
+                            100: '#FFE4E6',
+                            400: '#FB7185',
+                            500: '#F43F5E',
                         }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(139, 92, 246, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.03)',
+                        'soft-hover': '0 18px 36px -12px rgba(139, 92, 246, 0.16), 0 6px 16px -6px rgba(244, 63, 94, 0.08)',
                     }
                 }
             }
         }
     </script>
 
-    <!-- Google Fonts: Plus Jakarta Sans (英文數字專業感) & Noto Sans TC (繁體中文) -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -41,47 +51,77 @@
     <style>
         body {
             font-family: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
-            background-color: #F8FAFC;
-            color: #1E293B;
+            background-color: #FFFDFB;
+            color: #334155;
         }
-        /* 極簡科技網格背景紋理 */
-        .bg-grid-pattern {
-            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
-            background-size: 24px 24px;
+
+        /* พื้นหลังจุดพาสเทลน่ารักๆ */
+        .bg-dot-pastel {
+            background-image: radial-gradient(#E2D9F3 1.25px, transparent 1.25px);
+            background-size: 26px 26px;
         }
-        /* 卡片微幅懸浮過渡 */
-        .hover-lift {
-            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease;
+
+        /* แอนิเมชันลอยเบาๆ สำหรับแสงฟุ้งและไอคอน */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(4deg); }
         }
-        .hover-lift:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.08);
-            border-color: #C7D2FE;
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        @keyframes waveHand {
+            0%, 100% { transform: rotate(0deg); }
+            20% { transform: rotate(16deg); }
+            40% { transform: rotate(-10deg); }
+            60% { transform: rotate(12deg); }
+            80% { transform: rotate(0deg); }
+        }
+        .hover-wave:hover .wave-icon {
+            display: inline-block;
+            animation: waveHand 1.2s ease-in-out;
+        }
+
+        /* การ์ดเด้งนุ่มๆ */
+        .hover-cute {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .hover-cute:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 36px -12px rgba(139, 92, 246, 0.14), 0 6px 16px -6px rgba(244, 63, 94, 0.06);
+            border-color: #DDD6FE;
         }
     </style>
 </head>
-<body class="bg-surface bg-grid-pattern min-h-screen antialiased selection:bg-primary-100 selection:text-primary-700">
+<body class="bg-surface bg-dot-pastel min-h-screen antialiased selection:bg-blush-100 selection:text-primary-700 relative overflow-x-hidden">
+
+    <!-- แสงฟุ้งพาสเทลตกแต่งพื้นหลัง -->
+    <div class="fixed top-0 left-0 w-full h-full overflow-hidden pointer-events-none -z-10">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-primary-100/60 rounded-full blur-3xl animate-float"></div>
+        <div class="absolute top-1/3 -right-24 w-80 h-80 bg-blush-100/60 rounded-full blur-3xl animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute bottom-0 left-1/4 w-96 h-96 bg-sky-100/50 rounded-full blur-3xl animate-float" style="animation-delay: 3.5s;"></div>
+    </div>
 
     <!-- 頂部極簡導覽列 -->
-    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-slate-200/80">
+    <header class="sticky top-0 z-40 bg-white/75 backdrop-blur-lg border-b border-primary-100/70">
         <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-2.5 font-extrabold text-slate-800 tracking-tight text-lg">
-                <span class="w-8 h-8 rounded-xl bg-primary-600 text-white flex items-center justify-center text-sm shadow-sm">
+            <a href="#" class="flex items-center gap-2.5 font-extrabold text-slate-800 tracking-tight text-lg group">
+                <span class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-primary-500 to-blush-400 text-white flex items-center justify-center text-sm shadow-sm group-hover:scale-105 group-hover:rotate-3 transition-transform">
                     CL
                 </span>
-                <span>王純琳</span>
+                <span class="group-hover:text-primary-600 transition-colors">王純琳</span>
             </a>
-            <nav class="hidden sm:flex items-center gap-6 text-sm font-medium text-slate-600">
+            <nav class="hidden sm:flex items-center gap-6 text-sm font-semibold text-slate-600">
                 <a href="#about" class="hover:text-primary-600 transition-colors">關於我</a>
                 <a href="#expertise" class="hover:text-primary-600 transition-colors">專業與技能</a>
                 <a href="#projects" class="hover:text-primary-600 transition-colors">學習與作品</a>
-                <a href="#contact" class="px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-primary-600 transition-colors text-xs font-bold tracking-wide">
-                    聯繫我
+                <a href="#contact" class="px-4 py-2 rounded-full bg-gradient-to-r from-primary-600 to-blush-400 text-white hover:shadow-md hover:scale-105 transition-all text-xs font-bold tracking-wide">
+                    聯繫我 ✨
                 </a>
             </nav>
             <!-- 手機版快速聯繫按鈕 -->
-            <a href="#contact" class="sm:hidden px-3.5 py-1.5 rounded-full bg-slate-900 text-white text-xs font-bold">
-                聯繫我
+            <a href="#contact" class="sm:hidden px-3.5 py-1.5 rounded-full bg-gradient-to-r from-primary-600 to-blush-400 text-white text-xs font-bold shadow-sm">
+                聯繫我 ✨
             </a>
         </div>
     </header>
@@ -90,62 +130,71 @@
     <main class="max-w-4xl mx-auto px-6 py-10 sm:py-14 space-y-12">
 
         <!-- 1. 個人核心名片區塊 (Hero Profile Card) -->
-        <section id="about" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-8 sm:p-10 relative overflow-hidden">
-            <!-- 右上角裝飾光暈 -->
-            <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary-50 rounded-full blur-3xl opacity-70 pointer-events-none"></div>
+        <section id="about" class="bg-white/90 backdrop-blur-sm rounded-[2rem] border border-primary-100/80 shadow-soft p-8 sm:p-10 relative overflow-hidden">
+            <!-- 右上角柔美裝飾光暈 -->
+            <div class="absolute -top-20 -right-20 w-64 h-64 bg-gradient-to-br from-primary-100/70 to-blush-100/70 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="relative flex flex-col sm:flex-row items-center sm:items-start gap-8">
                 <!-- 個人頭像 -->
-                <div class="relative shrink-0">
-                    <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-3xl p-1.5 bg-gradient-to-tr from-primary-500 via-indigo-400 to-sky-300 shadow-md">
+                <div class="relative shrink-0 group">
+                    <!-- ไอคอนวิบวับน่ารักๆ รอบรูป -->
+                    <span class="absolute -top-2 -right-2 text-amber-400 text-lg animate-bounce pointer-events-none" style="animation-duration: 3s;">✦</span>
+                    <span class="absolute top-6 -left-3 text-blush-400 text-xs animate-pulse pointer-events-none">✦</span>
+
+                    <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-[2rem] p-1.5 bg-gradient-to-tr from-primary-500 via-blush-400 to-amber-300 shadow-md group-hover:scale-[1.02] transition-transform duration-300">
                         <!-- 💡 替換照片說明：請將下方 src="..." 內的網址替換為您的真實個人照片網址或檔案路徑 -->
                         <img src="profile.jpg"
-                             onerror="this.src='https://placehold.co/400x400/f1f5f9/64748b?text=Wang'"
+                             onerror="this.src='https://placehold.co/400x400/f5f3ff/7c3aed?text=Wang'"
                              alt="王純琳的個人照片"
-                             class="w-full h-full object-cover rounded-[1.25rem] bg-white border-2 border-white">
+                             class="w-full h-full object-cover rounded-[1.65rem] bg-white border-2 border-white">
                     </div>
+
                     <!-- 狀態小標籤 -->
-                    <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap px-3 py-1 rounded-full bg-white border border-slate-200 shadow-sm text-[11px] font-bold text-emerald-600 flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span class="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1 rounded-full bg-white border border-primary-100 shadow-sm text-[11px] font-bold text-emerald-600 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping absolute"></span>
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 relative"></span>
                         學習與創作中
                     </span>
                 </div>
 
                 <!-- 個人簡介資訊 -->
-                <div class="flex-1 text-center sm:text-left space-y-3">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-bold tracking-wide">
-                        <i class="fa-solid fa-graduation-cap"></i>
+                <div class="flex-1 text-center sm:text-left space-y-3.5">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary-50 text-primary-700 border border-primary-100/80 text-xs font-bold tracking-wide">
+                        <i class="fa-solid fa-graduation-cap text-primary-500"></i>
                         <span>黎明技術學院 數位多媒體系</span>
                     </div>
 
                     <div class="space-y-1">
-                        <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-                            王純琳
+                        <h1 class="text-3xl sm:text-4xl font-black text-slate-800 tracking-tight hover-wave inline-flex items-center gap-2">
+                            <span>王純琳</span>
+                            <span class="wave-icon text-2xl sm:text-3xl cursor-default" title="哈囉！">👋</span>
                         </h1>
-                        <p class="text-sm font-semibold text-slate-400 tracking-wider uppercase">
+                        <p class="text-xs sm:text-sm font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-500 to-blush-400 tracking-wider uppercase">
                             Digital Multimedia &amp; Information Studies
                         </p>
                     </div>
 
-                    <p class="text-slate-600 text-base leading-relaxed pt-1">
-                        「喜歡簡單生活，也喜歡學中文。」<br>
-                        <span class="text-sm text-slate-500">
+                    <div class="bg-surface/80 border border-slate-100 rounded-2xl p-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <p class="font-bold text-slate-700 mb-1">
+                            「喜歡簡單生活，也喜歡學中文。」<span class="text-blush-400">✿</span>
+                        </p>
+                        <p class="text-sm text-slate-500">
                             專注於數位多媒體設計與資訊基礎應用，結合邏輯運算思維與視覺表達，持續探索網頁互動與數位內容創作的可能性。
-                        </span>
-                    </p>
+                        </p>
+                    </div>
 
                     <!-- 快速行動與聯繫按鈕列 -->
-                    <div class="pt-3 flex flex-wrap items-center justify-center sm:justify-start gap-3">
-                        <button onclick="copyToClipboard('bd1151016@venus.lit.edu.tw', 'Email')" class="px-4 py-2.5 rounded-xl bg-primary-600 hover:bg-primary-700 text-white text-sm font-bold shadow-sm shadow-primary-200 transition-all flex items-center gap-2 cursor-pointer">
+                    <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                        <button onclick="copyToClipboard('bd1151016@venus.lit.edu.tw', 'Email')" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-primary-600 to-primary-500 hover:from-primary-700 hover:to-primary-600 text-white text-sm font-bold shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex items-center gap-2 cursor-pointer">
                             <i class="fa-solid fa-envelope"></i>
                             <span>複製 Email</span>
                         </button>
-                        <button onclick="copyToClipboard('sweettyi3', 'Line ID')" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200/80 hover:border-emerald-200 text-sm font-bold transition-all flex items-center gap-2 cursor-pointer">
-                            <i class="fa-brands fa-line text-emerald-600 text-base"></i>
+                        <button onclick="copyToClipboard('sweettyi3', 'Line ID')" class="px-4 py-2.5 rounded-2xl bg-emerald-50/80 hover:bg-emerald-100/80 text-emerald-700 border border-emerald-200/70 text-sm font-bold hover:-translate-y-0.5 transition-all flex items-center gap-2 cursor-pointer">
+                            <i class="fa-brands fa-line text-emerald-500 text-base"></i>
                             <span>Line: sweettyi3</span>
                         </button>
-                        <a href="https://instagram.com/yustfeels_" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200/80 hover:border-rose-200 text-sm font-bold transition-all flex items-center gap-2">
-                            <i class="fa-brands fa-instagram text-rose-500 text-base"></i>
+                        <a href="https://instagram.com/yustfeels_" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-2xl bg-blush-50/80 hover:bg-blush-100/80 text-blush-500 border border-blush-200/70 text-sm font-bold hover:-translate-y-0.5 transition-all flex items-center gap-2">
+                            <i class="fa-brands fa-instagram text-blush-500 text-base"></i>
                             <span>@yustfeels_</span>
                         </a>
                     </div>
@@ -155,96 +204,101 @@
 
         <!-- 2. 資訊專業與個人技能 (Core Competencies & Interests) -->
         <section id="expertise" class="space-y-5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between px-1">
                 <div>
-                    <h2 class="text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                        <i class="fa-solid fa-layer-group text-primary-600 text-lg"></i>
+                    <h2 class="text-xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-primary-100 text-primary-600 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </span>
                         專業領域與個人特質
                     </h2>
-                    <p class="text-xs text-slate-500 mt-1">結合資訊邏輯、多媒體應用與生活自律</p>
+                    <p class="text-xs text-slate-500 mt-1 ml-10">結合資訊邏輯、多媒體應用與生活自律</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                 <!-- 卡片 1：資訊與多媒體專業 -->
-                <div class="bg-white rounded-2xl border border-slate-200/90 p-6 hover-lift flex flex-col justify-between">
+                <div class="bg-white/90 rounded-3xl border border-slate-200/70 p-6 shadow-soft hover-cute flex flex-col justify-between">
                     <div class="space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center text-lg">
+                        <div class="w-12 h-12 rounded-2xl bg-primary-50 text-primary-600 border border-primary-100 flex items-center justify-center text-lg">
                             <i class="fa-solid fa-laptop-code"></i>
                         </div>
-                        <h3 class="font-bold text-slate-900 text-base">數位多媒體與網頁基礎</h3>
+                        <h3 class="font-bold text-slate-800 text-base">數位多媒體與網頁基礎</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">
                             學習數位媒體整合、前端網頁結構（HTML / CSS）與視覺版面編排，將創意轉化為清晰的數位介面。
                         </p>
                     </div>
                     <div class="pt-4 mt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">HTML5 / UI</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">數位多媒體</span>
+                        <span class="px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">HTML5 / UI</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">數位多媒體</span>
                     </div>
                 </div>
 
                 <!-- 卡片 2：邏輯與數理分析 -->
-                <div class="bg-white rounded-2xl border border-slate-200/90 p-6 hover-lift flex flex-col justify-between">
+                <div class="bg-white/90 rounded-3xl border border-slate-200/70 p-6 shadow-soft hover-cute flex flex-col justify-between">
                     <div class="space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg">
+                        <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-500 border border-sky-100 flex items-center justify-center text-lg">
                             <i class="fa-solid fa-calculator"></i>
                         </div>
-                        <h3 class="font-bold text-slate-900 text-base">微積分與邏輯思維</h3>
+                        <h3 class="font-bold text-slate-800 text-base">微積分與邏輯思維</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">
                             擅長微積分運算與抽象邏輯推演，具備良好的數理基礎，能以結構化、系統化的方式拆解資訊問題。
                         </p>
                     </div>
                     <div class="pt-4 mt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 text-xs font-semibold">微積分</span>
-                        <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">邏輯分析</span>
+                        <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-semibold">微積分</span>
+                        <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">邏輯分析</span>
                     </div>
                 </div>
 
                 <!-- 卡片 3：運動自律與生活美學 -->
-                <div class="bg-white rounded-2xl border border-slate-200/90 p-6 hover-lift flex flex-col justify-between">
+                <div class="bg-white/90 rounded-3xl border border-slate-200/70 p-6 shadow-soft hover-cute flex flex-col justify-between">
                     <div class="space-y-3">
-                        <div class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center text-lg">
+                        <div class="w-12 h-12 rounded-2xl bg-blush-50 text-blush-500 border border-blush-100 flex items-center justify-center text-lg">
                             <i class="fa-solid fa-person-swimming"></i>
                         </div>
-                        <h3 class="font-bold text-slate-900 text-base">運動專長與藝術興趣</h3>
+                        <h3 class="font-bold text-slate-800 text-base">運動專長與藝術興趣</h3>
                         <p class="text-sm text-slate-500 leading-relaxed">
                             透過游泳培養專注力與耐力；日常喜愛唱歌、聽音樂與學習中文，為數位創作注入感性與語言溫度。
                         </p>
                     </div>
                     <div class="pt-4 mt-4 border-t border-slate-100 flex flex-wrap gap-1.5">
-                        <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 text-xs font-semibold"><i class="fa-solid fa-person-swimming mr-1"></i>游泳</span>
-                        <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-xs font-semibold"><i class="fa-solid fa-microphone-lines mr-1"></i>唱歌</span>
-                        <span class="px-2.5 py-1 rounded-md bg-rose-50 text-rose-600 text-xs font-semibold"><i class="fa-solid fa-headphones mr-1"></i>聽音樂</span>
+                        <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-semibold"><i class="fa-solid fa-person-swimming mr-1"></i>游泳</span>
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold"><i class="fa-solid fa-microphone-lines mr-1"></i>唱歌</span>
+                        <span class="px-3 py-1 rounded-full bg-blush-50 text-blush-500 text-xs font-semibold"><i class="fa-solid fa-headphones mr-1"></i>聽音樂</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 3. 學習歷程與作品展示區 (Projects & Learning Showcase - 可點擊預覽詳情) -->
+        <!-- 3. 學習歷程與作品展示區 (Projects & Learning Showcase) -->
         <section id="projects" class="space-y-5">
-            <div class="flex items-center justify-between">
+            <div class="flex items-center justify-between px-1">
                 <div>
-                    <h2 class="text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
-                        <i class="fa-solid fa-folder-open text-primary-600 text-lg"></i>
+                    <h2 class="text-xl font-extrabold text-slate-800 tracking-tight flex items-center gap-2.5">
+                        <span class="w-8 h-8 rounded-xl bg-blush-100 text-blush-500 flex items-center justify-center text-sm">
+                            <i class="fa-solid fa-folder-open"></i>
+                        </span>
                         學習歷程與精選專案
                     </h2>
-                    <p class="text-xs text-slate-500 mt-1">點擊卡片可檢視專案說明（可隨時替換為您的課堂作品連結）</p>
+                    <p class="text-xs text-slate-500 mt-1 ml-10">點擊卡片可檢視專案說明（可隨時替換為您的課堂作品連結）</p>
                 </div>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <!-- 專案卡片 1 -->
-                <article onclick="openProjectModal(0)" class="group bg-white rounded-2xl border border-slate-200/90 p-6 hover-lift cursor-pointer flex flex-col justify-between">
-                    <div class="space-y-3">
+                <article onclick="openProjectModal(0)" class="group bg-white/90 rounded-3xl border border-slate-200/70 p-6 shadow-soft hover-cute cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-primary-400 to-blush-400 opacity-80"></div>
+                    <div class="space-y-3 pt-1">
                         <div class="flex items-center justify-between">
-                            <span class="px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-bold">
+                            <span class="px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-bold border border-primary-100">
                                 網頁設計實作
                             </span>
-                            <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-primary-600 group-hover:text-white text-slate-400 flex items-center justify-center transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-primary-500 group-hover:text-white text-slate-400 flex items-center justify-center transition-all group-hover:rotate-12">
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                             </span>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-primary-600 transition-colors">
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-primary-600 transition-colors">
                             響應式個人數位名片與簡介網頁
                         </h3>
                         <p class="text-sm text-slate-500 leading-relaxed">
@@ -253,22 +307,23 @@
                     </div>
                     <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 font-medium">
                         <span>前端設計 / UI 排版</span>
-                        <span class="text-primary-600 font-semibold group-hover:underline">檢視詳情 →</span>
+                        <span class="text-primary-600 font-bold group-hover:translate-x-1 transition-transform">檢視詳情 →</span>
                     </div>
                 </article>
 
                 <!-- 專案卡片 2 -->
-                <article onclick="openProjectModal(1)" class="group bg-white rounded-2xl border border-slate-200/90 p-6 hover-lift cursor-pointer flex flex-col justify-between">
-                    <div class="space-y-3">
+                <article onclick="openProjectModal(1)" class="group bg-white/90 rounded-3xl border border-slate-200/70 p-6 shadow-soft hover-cute cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-sky-400 to-teal-300 opacity-80"></div>
+                    <div class="space-y-3 pt-1">
                         <div class="flex items-center justify-between">
-                            <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold">
+                            <span class="px-3 py-1 rounded-full bg-sky-50 text-sky-700 text-xs font-bold border border-sky-100">
                                 數位多媒體與數理
                             </span>
-                            <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-sky-600 group-hover:text-white text-slate-400 flex items-center justify-center transition-colors">
+                            <span class="w-8 h-8 rounded-full bg-slate-50 group-hover:bg-sky-500 group-hover:text-white text-slate-400 flex items-center justify-center transition-all group-hover:rotate-12">
                                 <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
                             </span>
                         </div>
-                        <h3 class="text-lg font-bold text-slate-900 group-hover:text-sky-600 transition-colors">
+                        <h3 class="text-lg font-bold text-slate-800 group-hover:text-sky-600 transition-colors">
                             多媒體視覺敘事與基礎運算筆記
                         </h3>
                         <p class="text-sm text-slate-500 leading-relaxed">
@@ -277,17 +332,17 @@
                     </div>
                     <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-400 font-medium">
                         <span>視覺整合 / 知識管理</span>
-                        <span class="text-sky-600 font-semibold group-hover:underline">檢視詳情 →</span>
+                        <span class="text-sky-600 font-bold group-hover:translate-x-1 transition-transform">檢視詳情 →</span>
                     </div>
                 </article>
             </div>
         </section>
 
         <!-- 4. 聯繫與社群名片區 (Contact Footer Card) -->
-        <section id="contact" class="bg-white rounded-3xl border border-slate-200/90 p-8 shadow-sm">
+        <section id="contact" class="bg-gradient-to-br from-white via-primary-50/40 to-blush-50/40 rounded-[2rem] border border-primary-100/80 p-8 shadow-soft">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="text-center md:text-left space-y-1.5">
-                    <h2 class="text-xl font-extrabold text-slate-900">歡迎與我聯繫交流</h2>
+                    <h2 class="text-xl font-extrabold text-slate-800">歡迎與我聯繫交流 ✨</h2>
                     <p class="text-sm text-slate-500">
                         無論是課業討論、多媒體專案合作，或是語言與音樂交流，都歡迎透過以下方式找到我。
                     </p>
@@ -296,15 +351,15 @@
                 <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
                     <!-- Email 複製按鈕 -->
                     <button onclick="copyToClipboard('bd1151016@venus.lit.edu.tw', 'Email')"
-                            class="px-4 py-3 rounded-2xl bg-slate-50 hover:bg-primary-50 text-slate-700 hover:text-primary-700 border border-slate-200 hover:border-primary-200 transition-all flex items-center gap-2.5 text-sm font-bold cursor-pointer group"
+                            class="px-4 py-3 rounded-2xl bg-white hover:bg-primary-50 text-slate-700 hover:text-primary-700 border border-slate-200/80 hover:border-primary-200 shadow-xs transition-all flex items-center gap-2.5 text-sm font-bold cursor-pointer group hover:-translate-y-0.5"
                             title="點擊複製 Email">
-                        <i class="fa-solid fa-envelope text-primary-600 group-hover:scale-110 transition-transform"></i>
+                        <i class="fa-solid fa-envelope text-primary-500 group-hover:scale-110 transition-transform"></i>
                         <span>Email</span>
                     </button>
 
                     <!-- Line ID 複製按鈕 -->
                     <button onclick="copyToClipboard('sweettyi3', 'Line ID')"
-                            class="px-4 py-3 rounded-2xl bg-slate-50 hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200 hover:border-emerald-200 transition-all flex items-center gap-2.5 text-sm font-bold cursor-pointer group"
+                            class="px-4 py-3 rounded-2xl bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 border border-slate-200/80 hover:border-emerald-200 shadow-xs transition-all flex items-center gap-2.5 text-sm font-bold cursor-pointer group hover:-translate-y-0.5"
                             title="點擊複製 Line ID">
                         <i class="fa-brands fa-line text-emerald-500 text-lg group-hover:scale-110 transition-transform"></i>
                         <span>Line</span>
@@ -312,9 +367,9 @@
 
                     <!-- Instagram 連結 -->
                     <a href="https://instagram.com/yustfeels_" target="_blank" rel="noopener noreferrer"
-                       class="px-4 py-3 rounded-2xl bg-slate-50 hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 hover:border-rose-200 transition-all flex items-center gap-2.5 text-sm font-bold group"
+                       class="px-4 py-3 rounded-2xl bg-white hover:bg-blush-50 text-slate-700 hover:text-blush-500 border border-slate-200/80 hover:border-blush-200 shadow-xs transition-all flex items-center gap-2.5 text-sm font-bold group hover:-translate-y-0.5"
                        title="前往 Instagram">
-                        <i class="fa-brands fa-instagram text-rose-500 text-lg group-hover:scale-110 transition-transform"></i>
+                        <i class="fa-brands fa-instagram text-blush-500 text-lg group-hover:scale-110 transition-transform"></i>
                         <span>Instagram</span>
                     </a>
                 </div>
@@ -325,22 +380,22 @@
 
     <!-- 頁尾版權 -->
     <footer class="max-w-4xl mx-auto px-6 pb-10 text-center text-xs text-slate-400">
-        <p>© 2026 王純琳 (Chun-Lin Wang) · 黎明技術學院 數位多媒體系</p>
+        <p>© 2026 王純琳 (Chun-Lin Wang) · 黎明技術學院 數位多媒體系 · Made with ♡</p>
     </footer>
 
     <!-- 專案詳情彈出視窗 (Modal) -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-xs transition-opacity" onclick="closeProjectModal(event)">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-7 shadow-2xl border border-slate-100 space-y-5 relative" onclick="event.stopPropagation()">
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/35 backdrop-blur-sm transition-opacity" onclick="closeProjectModal(event)">
+        <div class="bg-white rounded-[2rem] max-w-lg w-full p-7 shadow-2xl border border-primary-100 space-y-5 relative" onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-4">
                 <div>
                     <span id="modal-tag" class="inline-block px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-bold mb-2">
                         類別標籤
                     </span>
-                    <h3 id="modal-title" class="text-xl font-extrabold text-slate-900">
+                    <h3 id="modal-title" class="text-xl font-extrabold text-slate-800">
                         專案標題
                     </h3>
                 </div>
-                <button onclick="closeProjectModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors cursor-pointer" aria-label="關閉視窗">
+                <button onclick="closeProjectModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-blush-50 hover:text-blush-500 text-slate-500 flex items-center justify-center transition-colors cursor-pointer" aria-label="關閉視窗">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
@@ -349,14 +404,14 @@
                 專案詳細介紹內容。
             </p>
 
-            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-2">
-                <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">學習重點與技術應用</h4>
+            <div class="bg-primary-50/50 rounded-2xl p-4 border border-primary-100/70 space-y-2">
+                <h4 class="text-xs font-bold text-primary-500 uppercase tracking-wider">✨ 學習重點與技術應用</h4>
                 <ul id="modal-highlights" class="text-sm text-slate-700 space-y-1.5 list-disc list-inside">
                 </ul>
             </div>
 
             <div class="pt-2 flex justify-end">
-                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-primary-600 text-white text-sm font-bold transition-colors cursor-pointer">
+                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-primary-600 to-blush-400 hover:opacity-95 text-white text-sm font-bold shadow-sm transition-all cursor-pointer">
                     關閉預覽
                 </button>
             </div>
@@ -365,7 +420,7 @@
 
     <!-- 懸浮複製提示 (Toast Notification) -->
     <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transform translate-y-10 opacity-0 transition-all duration-300 ease-out pointer-events-none">
-        <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-sm font-medium border border-slate-700/50">
+        <div class="bg-slate-800/95 backdrop-blur-md text-white px-5 py-3 rounded-full shadow-xl flex items-center gap-2.5 text-sm font-medium border border-white/10">
             <i class="fa-solid fa-circle-check text-emerald-400"></i>
             <span id="toast-message">已複製！</span>
         </div>
@@ -380,7 +435,7 @@
                 title: '響應式個人數位名片與簡介網頁',
                 desc: '以「淺色極簡與資訊專業」為核心設計理念，打造兼具個人風格與專業識別度的單一檔案個人網頁。確保在手機、平板與桌上型電腦皆有流暢的瀏覽體驗。',
                 highlights: [
-                    '採用 Tailwind CSS 實現高對比度淺色介面與自適應網格排版',
+                    '採用 Tailwind CSS 實現柔和色系介面與自適應網格排版',
                     '整合非同步 Clipboard API 與備援機制，提升跨裝置複製穩定度',
                     '模組化資訊架構，方便未來持續新增作品集與學習紀錄'
                 ]
@@ -390,7 +445,7 @@
                 title: '多媒體視覺敘事與基礎運算筆記',
                 desc: '結合黎明技術學院數位多媒體系課程訓練，將資訊版面設計與微積分邏輯推演相結合，培養兼具美感與精準度的問題解決能力。',
                 highlights: [
-                    '數位版面層次規劃與色彩心理學應用（知性靛藍與中性灰階搭配）',
+                    '數位版面層次規劃與色彩心理學應用（柔和紫粉與中性灰階搭配）',
                     '微積分函數分析與邏輯架構整理能力',
                     '跨領域學習整合：結合語言學習（中文）與多媒體內容表達'
                 ]
